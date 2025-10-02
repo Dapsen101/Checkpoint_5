@@ -1,0 +1,31 @@
+BEGIN
+
+  SET length ← 0
+  SET word_count ← 0
+  SET vowel_count ← 0
+  SET vowels ← ['a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U']
+
+  DISPLAY "Enter a sentence ending with a period:"
+  READ sentence
+
+  FOR each character IN sentence DO
+    INCREMENT length by 1
+
+    IF character IS IN vowels THEN
+      INCREMENT vowel_count by 1
+    ENDIF
+
+    IF character IS a space THEN
+      INCREMENT word_count by 1
+    ENDIF
+  ENDFOR
+
+  IF length > 1 THEN
+    INCREMENT word_count by 1
+  ENDIF
+
+  DISPLAY "Length of the sentence: ", length
+  DISPLAY "Number of words: ", word_count
+  DISPLAY "Number of vowels: ", vowel_count
+
+END
